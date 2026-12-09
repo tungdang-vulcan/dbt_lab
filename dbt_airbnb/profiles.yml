@@ -1,0 +1,21 @@
+# Project-local profile: dbt picks this up before ~/.dbt/profiles.yml
+# when you run dbt from this directory. DuckDB has no credentials, so it is safe to commit.
+#
+# One DuckDB file `airbnb.duckdb` -> database `airbnb`, mirroring Snowflake's AIRBNB database:
+#   airbnb.raw   raw tables loaded by `dbt run-operation load_raw_airbnb`
+#   airbnb.dev   models built with --target dev (default)
+#   airbnb.prod  models built with --target prod
+dbt_lab:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: airbnb.duckdb
+      schema: dev
+      threads: 1
+
+    prod:
+      type: duckdb
+      path: airbnb.duckdb
+      schema: prod
+      threads: 4

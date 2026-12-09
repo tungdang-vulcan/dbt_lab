@@ -1,0 +1,11 @@
+
+target/
+dbt_packages/
+logs/
+.env
+
+# Raw source CSVs (downloaded, see macros/load_raw_airbnb.sql)
+data/
+
+# dbt anonymous usage tracking id (machine-specific)
+.user.yml
