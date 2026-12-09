@@ -15,3 +15,6 @@ wheels/
 # DuckDB database files
 *.duckdb
 *.duckdb.wal
+
+# Claude Code personal settings
+.claude/settings.local.json
